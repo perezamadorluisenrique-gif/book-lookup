@@ -1,7 +1,7 @@
 {
   "id": "book-lookup",
   "name": "Book Lookup",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minAppVersion": "1.4.4",
   "description": "Create book notes from Open Library or Google Books, with cover images, ISBN search and Book Search compatible templates.",
   "author": "Siulved54",

@@ -1,0 +1,56 @@
+import type { Messages } from '../i18n.ts';
+
+const es: Messages = {
+  'command.create': 'Crear nota de libro',
+  'command.insertMetadata': 'Insertar los metadatos del libro en esta nota',
+
+  'picker.placeholder': 'Busca un libro',
+  'picker.short': 'Escribe al menos 3 caracteres o un ISBN.',
+  'picker.noBooks': 'No se encontraron libros.',
+  'picker.failed': 'La búsqueda ha fallado. Revisa tu conexión.',
+
+  'notice.exists': '«{name}» ya existe. Se abrió esa en su lugar.',
+  'notice.templateMissing': 'No se encontró la plantilla «{path}». Se usó la nota integrada.',
+  'notice.coverFailed': 'No se pudo guardar la imagen de portada. La nota se creó sin ella.',
+  'notice.nothingToAdd': 'No hay nada que añadir: las propiedades ya están rellenas.',
+  'notice.added.one': 'Se añadió {count} propiedad a «{name}».',
+  'notice.added.other': 'Se añadieron {count} propiedades a «{name}».',
+  'notice.kept': '{text} Se conservaron {count} existentes.',
+  'notice.imported.one': 'Se importó {count} ajuste de Book Search.',
+  'notice.imported.other': 'Se importaron {count} ajustes de Book Search.',
+  'notice.importNone': 'No se encontraron ajustes que importar. ¿Está instalado el original en esta bóveda?',
+
+  'error.quota': 'Google Books rechazó la petición (cuota). Añade una clave de API en los ajustes o cambia a Open Library.',
+  'error.status': '{service} respondió {status}.',
+  'error.statusDetail': '{service} respondió {status}: {detail}.',
+
+  'heading.search': 'Búsqueda',
+  'heading.newNotes': 'Notas nuevas',
+  'heading.covers': 'Portadas',
+  'provider.openlibrary': 'Open Library (sin clave)',
+  'setting.provider.name': 'Proveedor de búsqueda',
+  'setting.provider.desc': 'Open Library no necesita clave ni tiene cuota. Google Books funciona sin clave, pero puede rechazar peticiones cuando se agota su cuota compartida.',
+  'setting.googleApiKey.name': 'Clave de API de Google Books',
+  'setting.googleApiKey.desc': 'Opcional. Se envía solo a Google Books. Déjala vacía para buscar sin clave.',
+  'setting.googleLanguage.name': 'Idioma de Google Books',
+  'setting.googleLanguage.desc': 'Opcional. Un código de dos letras como «en» o «es» para limitar los resultados de Google Books a un idioma.',
+  'setting.folder.name': 'Carpeta de las notas nuevas',
+  'setting.folder.desc': 'Aquí se crean las notas de libros. Vacío para la raíz de la bóveda.',
+  'setting.fileNameFormat.name': 'Formato del nombre de archivo',
+  'setting.fileNameFormat.desc': 'Variables como {title}, {author}, {publishDate} y {year}. Los caracteres que un nombre de archivo no admite se eliminan.',
+  'setting.templateFile.name': 'Archivo de plantilla',
+  'setting.templateFile.desc': 'Una nota con {variables} que se usa como contenido de las notas de libros nuevas. Vacío usa la nota integrada con propiedades, un encabezado, la portada y la descripción.',
+  'setting.openAfterCreate.name': 'Abrir la nota nueva',
+  'setting.openAfterCreate.desc': 'Abre una nota de libro justo después de crearla. Una nota existente siempre se abre.',
+  'setting.saveCover.name': 'Guardar las imágenes de portada en la bóveda',
+  'setting.saveCover.desc': 'Descarga la portada y hace que {localCoverImage} (y la propiedad cover) apunte al archivo.',
+  'setting.coverFolder.name': 'Carpeta de imágenes de portada',
+  'setting.coverFolder.desc': 'Dónde van las portadas guardadas.',
+  'setting.overwriteExisting.name': 'Sobrescribir las propiedades existentes',
+  'setting.overwriteExisting.desc': '«{command}» solo rellena las propiedades vacías. Actívalo para reemplazar los valores que ya existen.',
+  'setting.importSettings.name': 'Importar ajustes de Book Search',
+  'setting.importSettings.desc': 'Copia los ajustes de carpeta, formato del nombre de archivo, archivo de plantilla, portada y apertura tras crear desde Book Search, si está instalado en esta bóveda. Su clave de API no se copia.',
+  'setting.importSettings.button': 'Importar',
+};
+
+export default es;

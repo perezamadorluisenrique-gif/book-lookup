@@ -1,0 +1,56 @@
+import type { Messages } from '../i18n.ts';
+
+const ptBR: Messages = {
+  'command.create': 'Criar nota de livro',
+  'command.insertMetadata': 'Inserir metadados do livro nesta nota',
+
+  'picker.placeholder': 'Busque um livro',
+  'picker.short': 'Digite pelo menos 3 caracteres ou um ISBN.',
+  'picker.noBooks': 'Nenhum livro encontrado.',
+  'picker.failed': 'A busca falhou. Verifique sua conexão.',
+
+  'notice.exists': '“{name}” já existe. Ela foi aberta no lugar.',
+  'notice.templateMissing': 'O modelo “{path}” não foi encontrado. A nota integrada foi usada.',
+  'notice.coverFailed': 'Não foi possível salvar a imagem da capa. A nota foi criada sem ela.',
+  'notice.nothingToAdd': 'Nada a adicionar: as propriedades já estão preenchidas.',
+  'notice.added.one': '{count} propriedade adicionada a “{name}”.',
+  'notice.added.other': '{count} propriedades adicionadas a “{name}”.',
+  'notice.kept': '{text} {count} existentes foram mantidas.',
+  'notice.imported.one': '{count} configuração importada do Book Search.',
+  'notice.imported.other': '{count} configurações importadas do Book Search.',
+  'notice.importNone': 'Nenhuma configuração para importar. O original está instalado neste cofre?',
+
+  'error.quota': 'O Google Books recusou o pedido (cota). Adicione uma chave de API nos ajustes ou mude para o Open Library.',
+  'error.status': 'O {service} respondeu {status}.',
+  'error.statusDetail': 'O {service} respondeu {status}: {detail}.',
+
+  'heading.search': 'Busca',
+  'heading.newNotes': 'Notas novas',
+  'heading.covers': 'Capas',
+  'provider.openlibrary': 'Open Library (sem chave)',
+  'setting.provider.name': 'Provedor de busca',
+  'setting.provider.desc': 'O Open Library não precisa de chave nem tem cota. O Google Books funciona sem chave, mas pode recusar pedidos quando a cota compartilhada acaba.',
+  'setting.googleApiKey.name': 'Chave de API do Google Books',
+  'setting.googleApiKey.desc': 'Opcional. Enviada apenas ao Google Books. Deixe vazio para buscar sem chave.',
+  'setting.googleLanguage.name': 'Idioma do Google Books',
+  'setting.googleLanguage.desc': 'Opcional. Um código de duas letras, como “en” ou “es”, para limitar os resultados do Google Books a um idioma.',
+  'setting.folder.name': 'Pasta das notas novas',
+  'setting.folder.desc': 'As notas de livros são criadas aqui. Vazio para a raiz do cofre.',
+  'setting.fileNameFormat.name': 'Formato do nome do arquivo',
+  'setting.fileNameFormat.desc': 'Variáveis como {title}, {author}, {publishDate} e {year}. Os caracteres que um nome de arquivo não aceita são removidos.',
+  'setting.templateFile.name': 'Arquivo de modelo',
+  'setting.templateFile.desc': 'Uma nota com {variables} usada como conteúdo das novas notas de livros. Vazio usa a nota integrada, com propriedades, título, capa e descrição.',
+  'setting.openAfterCreate.name': 'Abrir a nota nova',
+  'setting.openAfterCreate.desc': 'Abre uma nota de livro logo após criá-la. Uma nota existente é sempre aberta.',
+  'setting.saveCover.name': 'Salvar as imagens de capa no cofre',
+  'setting.saveCover.desc': 'Baixa a capa e faz {localCoverImage} (e a propriedade cover) apontar para o arquivo.',
+  'setting.coverFolder.name': 'Pasta das imagens de capa',
+  'setting.coverFolder.desc': 'Onde ficam as capas salvas.',
+  'setting.overwriteExisting.name': 'Sobrescrever propriedades existentes',
+  'setting.overwriteExisting.desc': '“{command}” preenche apenas as propriedades vazias. Ative para substituir os valores que já existem.',
+  'setting.importSettings.name': 'Importar configurações do Book Search',
+  'setting.importSettings.desc': 'Copia do Book Search, se estiver instalado neste cofre, as configurações de pasta, formato do nome do arquivo, arquivo de modelo, capa e abrir após criar. A chave de API não é copiada.',
+  'setting.importSettings.button': 'Importar',
+};
+
+export default ptBR;

@@ -1,3 +1,4 @@
+import { t } from './i18n.ts';
 import type { Book } from './book.ts';
 import * as google from './google.ts';
 import { parseIsbn } from './isbn.ts';
@@ -25,9 +26,10 @@ function check(res: HttpResponse, provider: Provider): void {
   if (res.status >= 200 && res.status < 300) return;
   const detail = provider === 'google' ? google.errorMessage(res.json) : null;
   if (provider === 'google' && res.status === 429) {
-    throw new SearchError('Google Books refused the request (quota). Add an API key in the settings or switch to Open Library.');
+    throw new SearchError(t('error.quota'));
   }
-  throw new SearchError(`${provider === 'google' ? 'Google Books' : 'Open Library'} answered ${res.status}${detail ? `: ${detail}` : ''}.`);
+  const service = provider === 'google' ? 'Google Books' : 'Open Library';
+  throw new SearchError(detail ? t('error.statusDetail', { service, status: res.status, detail }) : t('error.status', { service, status: res.status }));
 }
 
 /** Searches by title, author or ISBN. A valid ISBN goes straight to the provider's ISBN endpoint. */

@@ -1,0 +1,56 @@
+import type { Messages } from '../i18n.ts';
+
+const ja: Messages = {
+  'command.create': '本のノートを作成',
+  'command.insertMetadata': 'この本のメタデータをこのノートに挿入',
+
+  'picker.placeholder': '本を検索',
+  'picker.short': '3文字以上、または ISBN を入力してください。',
+  'picker.noBooks': '本が見つかりませんでした。',
+  'picker.failed': '検索に失敗しました。接続を確認してください。',
+
+  'notice.exists': '「{name}」はすでに存在します。代わりに開きました。',
+  'notice.templateMissing': 'テンプレート「{path}」が見つかりません。組み込みのノートを使いました。',
+  'notice.coverFailed': 'カバー画像を保存できませんでした。ノートはカバーなしで作成されました。',
+  'notice.nothingToAdd': '追加するものはありません。プロパティはすでに入力済みです。',
+  'notice.added.one': '「{name}」にプロパティを {count} 件追加しました。',
+  'notice.added.other': '「{name}」にプロパティを {count} 件追加しました。',
+  'notice.kept': '{text} 既存の {count} 件はそのままにしました。',
+  'notice.imported.one': 'Book Search から設定を {count} 件インポートしました。',
+  'notice.imported.other': 'Book Search から設定を {count} 件インポートしました。',
+  'notice.importNone': 'インポートする設定が見つかりません。元のプラグインはこの保管庫にインストールされていますか？',
+
+  'error.quota': 'Google Books がリクエストを拒否しました（クォータ）。設定で API キーを追加するか、Open Library に切り替えてください。',
+  'error.status': '{service} が {status} を返しました。',
+  'error.statusDetail': '{service} が {status} を返しました：{detail}。',
+
+  'heading.search': '検索',
+  'heading.newNotes': '新しいノート',
+  'heading.covers': 'カバー',
+  'provider.openlibrary': 'Open Library（キー不要）',
+  'setting.provider.name': '検索プロバイダー',
+  'setting.provider.desc': 'Open Library はキー不要で、クォータもありません。Google Books はキーなしでも動作しますが、共有クォータを使い切ると要求が拒否されることがあります。',
+  'setting.googleApiKey.name': 'Google Books API キー',
+  'setting.googleApiKey.desc': '任意です。Google Books にのみ送信されます。空欄ならキーなしで検索します。',
+  'setting.googleLanguage.name': 'Google Books の言語',
+  'setting.googleLanguage.desc': '任意です。「en」や「es」のような2文字のコードで、Google Books の結果を1つの言語に絞ります。',
+  'setting.folder.name': '新しいノートのフォルダー',
+  'setting.folder.desc': '本のノートはここに作成されます。空欄なら保管庫のルートです。',
+  'setting.fileNameFormat.name': 'ファイル名の形式',
+  'setting.fileNameFormat.desc': '{title}、{author}、{publishDate}、{year} などの変数が使えます。ファイル名に使えない文字は取り除かれます。',
+  'setting.templateFile.name': 'テンプレートファイル',
+  'setting.templateFile.desc': '{variables} を含むノートを、新しい本のノートの内容として使います。空欄なら、プロパティ・見出し・カバー・説明を含む組み込みのノートを使います。',
+  'setting.openAfterCreate.name': '新しいノートを開く',
+  'setting.openAfterCreate.desc': '本のノートを作成した直後に開きます。既存のノートは常に開きます。',
+  'setting.saveCover.name': 'カバー画像を保管庫に保存',
+  'setting.saveCover.desc': 'カバーをダウンロードし、{localCoverImage}（と cover プロパティ）がそのファイルを指すようにします。',
+  'setting.coverFolder.name': 'カバー画像のフォルダー',
+  'setting.coverFolder.desc': '保存したカバーの置き場所です。',
+  'setting.overwriteExisting.name': '既存のプロパティを上書き',
+  'setting.overwriteExisting.desc': '「{command}」は空のプロパティだけを入力します。オンにすると、すでにある値を置き換えます。',
+  'setting.importSettings.name': 'Book Search から設定をインポート',
+  'setting.importSettings.desc': 'この保管庫に Book Search がインストールされている場合、フォルダー、ファイル名の形式、テンプレートファイル、カバー、作成後に開く設定をコピーします。API キーはコピーされません。',
+  'setting.importSettings.button': 'インポート',
+};
+
+export default ja;

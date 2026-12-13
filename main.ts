@@ -10,6 +10,7 @@ import { addDetails, searchBooks, SearchError } from './src/search.ts';
 import type { HttpGet, Provider, SearchOptions } from './src/search.ts';
 import { renderTemplate } from './src/template.ts';
 import type { DateFormatter } from './src/template.ts';
+import { t } from './src/i18n.ts';
 import { moreDefinitions, renderMore } from './src/more-link.ts';
 
 /** The part of moment this plugin uses, typed here: the directory's review has no types for `moment`. */
@@ -46,7 +47,7 @@ const DEFAULT_SETTINGS: BookNotesSettings = {
 };
 
 const PROVIDERS: Record<Provider, string> = {
-  openlibrary: 'Open Library (no key needed)',
+  openlibrary: t('provider.openlibrary'),
   google: 'Google Books',
 };
 
@@ -54,29 +55,20 @@ const IMAGE_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 
 
 /** Names and descriptions shared by the declarative settings tab and the older `display()`. */
 const TEXT = {
-  provider: { name: 'Search provider', desc: 'Open Library needs no key and has no quota. Google Books works without a key but may refuse requests when its shared quota runs out.' },
-  googleApiKey: { name: 'Google Books API key', desc: 'Optional. Sent only to Google Books. Leave empty to search without a key.' },
-  googleLanguage: { name: 'Google Books language', desc: 'Optional. A two-letter code such as "en" or "es" to restrict Google Books results to one language.' },
-  folder: { name: 'New note folder', desc: 'Book notes are created here. Empty for the vault root.' },
+  provider: { name: t('setting.provider.name'), desc: t('setting.provider.desc') },
+  googleApiKey: { name: t('setting.googleApiKey.name'), desc: t('setting.googleApiKey.desc') },
+  googleLanguage: { name: t('setting.googleLanguage.name'), desc: t('setting.googleLanguage.desc') },
+  folder: { name: t('setting.folder.name'), desc: t('setting.folder.desc') },
   fileNameFormat: {
-    name: 'File name format',
-    desc: 'Variables such as {{title}}, {{author}}, {{publishDate}} and {{DATE:YYYY}}. Characters a file name cannot hold are removed.',
+    name: t('setting.fileNameFormat.name'),
+    desc: t('setting.fileNameFormat.desc', { title: '{{title}}', author: '{{author}}', publishDate: '{{publishDate}}', year: '{{DATE:YYYY}}' }),
   },
-  templateFile: {
-    name: 'Template file',
-    desc: 'A note with {{variables}} used as the content of new book notes. Empty uses the built-in note with properties, a heading, the cover and the description.',
-  },
-  openAfterCreate: { name: 'Open the new note', desc: 'Open a book note right after creating it. An existing note is always opened.' },
-  saveCover: { name: 'Save cover images in the vault', desc: 'Download the cover and make {{localCoverImage}} (and the cover property) point to the file.' },
-  coverFolder: { name: 'Cover image folder', desc: 'Where saved covers go.' },
-  overwriteExisting: {
-    name: 'Overwrite existing properties',
-    desc: '"Insert book metadata into this note" fills only empty properties. Turn on to replace values that are already there.',
-  },
-  importSettings: {
-    name: 'Import settings from Book Search',
-    desc: 'Copies the folder, file name format, template file, cover and open-after-creating settings from Book Search, if it is installed in this vault. Its API key is not copied.',
-  },
+  templateFile: { name: t('setting.templateFile.name'), desc: t('setting.templateFile.desc', { variables: '{{variables}}' }) },
+  openAfterCreate: { name: t('setting.openAfterCreate.name'), desc: t('setting.openAfterCreate.desc') },
+  saveCover: { name: t('setting.saveCover.name'), desc: t('setting.saveCover.desc', { localCoverImage: '{{localCoverImage}}' }) },
+  coverFolder: { name: t('setting.coverFolder.name'), desc: t('setting.coverFolder.desc') },
+  overwriteExisting: { name: t('setting.overwriteExisting.name'), desc: t('setting.overwriteExisting.desc', { command: t('command.insertMetadata') }) },
+  importSettings: { name: t('setting.importSettings.name'), desc: t('setting.importSettings.desc') },
 } as const;
 
 export default class BookNotesPlugin extends Plugin {
@@ -110,13 +102,13 @@ export default class BookNotesPlugin extends Plugin {
 
     this.addCommand({
       id: 'create-book-note',
-      name: 'Create book note',
+      name: t('command.create'),
       icon: 'book-plus',
       callback: () => this.pickBook('', (book) => this.createNote(book)),
     });
     this.addCommand({
       id: 'insert-book-metadata',
-      name: 'Insert book metadata into this note',
+      name: t('command.insertMetadata'),
       icon: 'book-down',
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
@@ -163,7 +155,7 @@ export default class BookNotesPlugin extends Plugin {
 
     const existing = this.app.vault.getAbstractFileByPath(path);
     if (existing instanceof TFile) {
-      new Notice(`"${existing.basename}" already exists. Opened it instead.`);
+      new Notice(t('notice.exists', { name: existing.basename }));
       await this.app.workspace.getLeaf(false).openFile(existing);
       return existing;
     }
@@ -192,8 +184,8 @@ export default class BookNotesPlugin extends Plugin {
       added = Object.keys(plan.set);
       skipped = plan.skipped;
     });
-    const text = added.length === 0 ? 'Nothing to add: the properties are already filled.' : `Added ${added.length} propert${added.length === 1 ? 'y' : 'ies'} to "${file.basename}".`;
-    new Notice(skipped.length && added.length ? `${text} Kept ${skipped.length} existing.` : text);
+    const text = added.length === 0 ? t('notice.nothingToAdd') : t(added.length === 1 ? 'notice.added.one' : 'notice.added.other', { count: added.length, name: file.basename });
+    new Notice(skipped.length && added.length ? t('notice.kept', { text, count: skipped.length }) : text);
     return { added, skipped };
   }
 
@@ -202,7 +194,7 @@ export default class BookNotesPlugin extends Plugin {
     if (path) {
       const template = this.app.metadataCache.getFirstLinkpathDest(normalizePath(path), '');
       if (template) return renderTemplate(await this.app.vault.cachedRead(template), book, this.formatDate);
-      new Notice(`Template "${path}" was not found. Used the built-in note.`);
+      new Notice(t('notice.templateMissing', { path }));
     }
     return defaultNote(book);
   }
@@ -226,7 +218,7 @@ export default class BookNotesPlugin extends Plugin {
       return path;
     } catch (error) {
       console.warn('Book Lookup: could not save the cover', error);
-      new Notice('Could not save the cover image. The note was created without it.');
+      new Notice(t('notice.coverFailed'));
       return '';
     }
   }
@@ -254,8 +246,8 @@ class BookSearchModal extends SuggestModal<Book> {
     private onPick: (book: Book) => void,
   ) {
     super(plugin.app);
-    this.setPlaceholder('Search for a book');
-    this.emptyStateText = 'Type at least 3 characters, or an ISBN.';
+    this.setPlaceholder(t('picker.placeholder'));
+    this.emptyStateText = t('picker.short');
     this.limit = 20;
     this.initialQuery = initialQuery;
   }
@@ -275,17 +267,17 @@ class BookSearchModal extends SuggestModal<Book> {
     const ticket = ++this.latest;
     const text = query.trim();
     if (text.length < 3 && !parseIsbn(text)) {
-      this.emptyStateText = 'Type at least 3 characters, or an ISBN.';
+      this.emptyStateText = t('picker.short');
       return (this.shown = []);
     }
     await new Promise((resolve) => window.setTimeout(resolve, 350));
     if (ticket !== this.latest) return this.shown;
     try {
-      this.emptyStateText = 'No books found.';
+      this.emptyStateText = t('picker.noBooks');
       this.shown = await searchBooks(text, this.plugin.searchOptions(), this.plugin.http);
     } catch (error) {
       console.warn('Book Lookup: search failed', error);
-      this.emptyStateText = error instanceof SearchError ? error.message : 'The search failed. Check your connection.';
+      this.emptyStateText = error instanceof SearchError ? error.message : t('picker.failed');
       this.shown = [];
     }
     return this.shown;
@@ -332,7 +324,7 @@ class BookNotesSettingTab extends PluginSettingTab {
     return [
       {
         type: 'group',
-        heading: 'Search',
+        heading: t('heading.search'),
         items: [
           { ...TEXT.provider, control: { type: 'dropdown', key: 'provider', options: PROVIDERS, defaultValue: DEFAULT_SETTINGS.provider } },
           { ...TEXT.googleApiKey, visible: () => s.provider === 'google', control: { type: 'text', key: 'googleApiKey', placeholder: 'AIza...' } },
@@ -341,7 +333,7 @@ class BookNotesSettingTab extends PluginSettingTab {
       },
       {
         type: 'group',
-        heading: 'New notes',
+        heading: t('heading.newNotes'),
         items: [
           { ...TEXT.folder, control: { type: 'folder', key: 'folder', placeholder: 'Books' } },
           { ...TEXT.fileNameFormat, control: { type: 'text', key: 'fileNameFormat', placeholder: DEFAULT_SETTINGS.fileNameFormat, defaultValue: DEFAULT_SETTINGS.fileNameFormat } },
@@ -352,7 +344,7 @@ class BookNotesSettingTab extends PluginSettingTab {
       },
       {
         type: 'group',
-        heading: 'Covers',
+        heading: t('heading.covers'),
         items: [
           { ...TEXT.saveCover, control: { type: 'toggle', key: 'saveCover', defaultValue: false } },
           { ...TEXT.coverFolder, visible: () => s.saveCover, control: { type: 'folder', key: 'coverFolder', placeholder: 'Covers', defaultValue: 'Covers' } },
@@ -377,10 +369,10 @@ class BookNotesSettingTab extends PluginSettingTab {
   private async importSettings() {
     const changed = await this.plugin.importBookSearch();
     if (changed) {
-      new Notice(`Imported ${changed.length} setting${changed.length === 1 ? '' : 's'} from Book Search.`);
+      new Notice(t(changed.length === 1 ? 'notice.imported.one' : 'notice.imported.other', { count: changed.length }));
       this.refresh();
     } else {
-      new Notice('Found no settings to import. Is the original installed in this vault?');
+      new Notice(t('notice.importNone'));
     }
   }
 
@@ -403,7 +395,7 @@ class BookNotesSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     const s = this.plugin.settings;
     containerEl.empty();
-    new Setting(containerEl).setName('Search').setHeading();
+    new Setting(containerEl).setName(t('heading.search')).setHeading();
     new Setting(containerEl)
       .setName(TEXT.provider.name)
       .setDesc(TEXT.provider.desc)
@@ -420,13 +412,13 @@ class BookNotesSettingTab extends PluginSettingTab {
       this.text('googleApiKey', TEXT.googleApiKey);
       this.text('googleLanguage', TEXT.googleLanguage);
     }
-    new Setting(containerEl).setName('New notes').setHeading();
+    new Setting(containerEl).setName(t('heading.newNotes')).setHeading();
     this.text('folder', TEXT.folder);
     this.text('fileNameFormat', TEXT.fileNameFormat);
     this.text('templateFile', TEXT.templateFile);
     this.toggle('openAfterCreate', TEXT.openAfterCreate);
     this.toggle('overwriteExisting', TEXT.overwriteExisting);
-    new Setting(containerEl).setName('Covers').setHeading();
+    new Setting(containerEl).setName(t('heading.covers')).setHeading();
     new Setting(containerEl)
       .setName(TEXT.saveCover.name)
       .setDesc(TEXT.saveCover.desc)
@@ -440,7 +432,7 @@ class BookNotesSettingTab extends PluginSettingTab {
     new Setting(containerEl)
       .setName(TEXT.importSettings.name)
       .setDesc(TEXT.importSettings.desc)
-      .addButton((b) => b.setButtonText('Import').onClick(() => void this.importSettings()));
+      .addButton((b) => b.setButtonText(t('setting.importSettings.button')).onClick(() => void this.importSettings()));
   }
 
   private text(key: Key, text: { name: string; desc: string }) {
