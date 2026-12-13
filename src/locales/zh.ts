@@ -1,0 +1,56 @@
+import type { Messages } from '../i18n.ts';
+
+const zh: Messages = {
+  'command.create': '创建图书笔记',
+  'command.insertMetadata': '将图书元数据插入此笔记',
+
+  'picker.placeholder': '搜索图书',
+  'picker.short': '请至少输入 3 个字符，或输入 ISBN。',
+  'picker.noBooks': '未找到图书。',
+  'picker.failed': '搜索失败。请检查网络连接。',
+
+  'notice.exists': '“{name}”已存在，已改为打开它。',
+  'notice.templateMissing': '找不到模板“{path}”，已使用内置笔记。',
+  'notice.coverFailed': '无法保存封面图片，笔记已在没有封面的情况下创建。',
+  'notice.nothingToAdd': '无需添加：属性已经填写。',
+  'notice.added.one': '已向“{name}”添加 {count} 个属性。',
+  'notice.added.other': '已向“{name}”添加 {count} 个属性。',
+  'notice.kept': '{text} 保留了 {count} 个已有属性。',
+  'notice.imported.one': '已从 Book Search 导入 {count} 项设置。',
+  'notice.imported.other': '已从 Book Search 导入 {count} 项设置。',
+  'notice.importNone': '没有找到可导入的设置。原插件是否已安装在此库中？',
+
+  'error.quota': 'Google Books 拒绝了请求（配额）。请在设置中添加 API 密钥，或切换到 Open Library。',
+  'error.status': '{service} 返回了 {status}。',
+  'error.statusDetail': '{service} 返回了 {status}：{detail}。',
+
+  'heading.search': '搜索',
+  'heading.newNotes': '新笔记',
+  'heading.covers': '封面',
+  'provider.openlibrary': 'Open Library（无需密钥）',
+  'setting.provider.name': '搜索来源',
+  'setting.provider.desc': 'Open Library 无需密钥，也没有配额。Google Books 无需密钥也能用，但共享配额用完后可能会拒绝请求。',
+  'setting.googleApiKey.name': 'Google Books API 密钥',
+  'setting.googleApiKey.desc': '可选。仅发送给 Google Books。留空则不使用密钥搜索。',
+  'setting.googleLanguage.name': 'Google Books 语言',
+  'setting.googleLanguage.desc': '可选。输入“en”或“es”这样的两位字母代码，将 Google Books 的结果限制为一种语言。',
+  'setting.folder.name': '新笔记文件夹',
+  'setting.folder.desc': '图书笔记创建在这里。留空则放在库的根目录。',
+  'setting.fileNameFormat.name': '文件名格式',
+  'setting.fileNameFormat.desc': '可用变量，例如 {title}、{author}、{publishDate} 和 {year}。文件名不能包含的字符会被移除。',
+  'setting.templateFile.name': '模板文件',
+  'setting.templateFile.desc': '含有 {variables} 的笔记，用作新图书笔记的内容。留空则使用内置笔记，其中包含属性、标题、封面和简介。',
+  'setting.openAfterCreate.name': '打开新笔记',
+  'setting.openAfterCreate.desc': '创建图书笔记后立即打开。已存在的笔记总是会被打开。',
+  'setting.saveCover.name': '将封面图片保存到库中',
+  'setting.saveCover.desc': '下载封面，并让 {localCoverImage}（以及 cover 属性）指向该文件。',
+  'setting.coverFolder.name': '封面图片文件夹',
+  'setting.coverFolder.desc': '保存的封面存放的位置。',
+  'setting.overwriteExisting.name': '覆盖已有属性',
+  'setting.overwriteExisting.desc': '“{command}”只会填写空的属性。开启后会替换已有的值。',
+  'setting.importSettings.name': '从 Book Search 导入设置',
+  'setting.importSettings.desc': '如果此库中安装了 Book Search，则从中复制文件夹、文件名格式、模板文件、封面以及创建后打开的设置。其 API 密钥不会被复制。',
+  'setting.importSettings.button': '导入',
+};
+
+export default zh;

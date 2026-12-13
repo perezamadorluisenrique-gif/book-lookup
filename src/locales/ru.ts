@@ -1,0 +1,56 @@
+import type { Messages } from '../i18n.ts';
+
+const ru: Messages = {
+  'command.create': 'Создать заметку о книге',
+  'command.insertMetadata': 'Вставить метаданные книги в эту заметку',
+
+  'picker.placeholder': 'Поиск книги',
+  'picker.short': 'Введите не менее 3 символов или ISBN.',
+  'picker.noBooks': 'Книги не найдены.',
+  'picker.failed': 'Поиск не удался. Проверьте подключение.',
+
+  'notice.exists': '«{name}» уже существует. Открыта она.',
+  'notice.templateMissing': 'Шаблон «{path}» не найден. Использована встроенная заметка.',
+  'notice.coverFailed': 'Не удалось сохранить обложку. Заметка создана без неё.',
+  'notice.nothingToAdd': 'Добавлять нечего: свойства уже заполнены.',
+  'notice.added.one': 'В «{name}» добавлено свойств: {count}.',
+  'notice.added.other': 'В «{name}» добавлено свойств: {count}.',
+  'notice.kept': '{text} Оставлено существующих: {count}.',
+  'notice.imported.one': 'Из Book Search импортировано настроек: {count}.',
+  'notice.imported.other': 'Из Book Search импортировано настроек: {count}.',
+  'notice.importNone': 'Нет настроек для импорта. Установлен ли оригинал в этом хранилище?',
+
+  'error.quota': 'Google Books отклонил запрос (квота). Добавьте ключ API в настройках или переключитесь на Open Library.',
+  'error.status': '{service} ответил: {status}.',
+  'error.statusDetail': '{service} ответил: {status}: {detail}.',
+
+  'heading.search': 'Поиск',
+  'heading.newNotes': 'Новые заметки',
+  'heading.covers': 'Обложки',
+  'provider.openlibrary': 'Open Library (ключ не нужен)',
+  'setting.provider.name': 'Источник поиска',
+  'setting.provider.desc': 'Open Library не требует ключа и не имеет квоты. Google Books работает без ключа, но может отклонять запросы, когда общая квота исчерпана.',
+  'setting.googleApiKey.name': 'Ключ API Google Books',
+  'setting.googleApiKey.desc': 'Необязательно. Отправляется только в Google Books. Оставьте пустым, чтобы искать без ключа.',
+  'setting.googleLanguage.name': 'Язык Google Books',
+  'setting.googleLanguage.desc': 'Необязательно. Двухбуквенный код, например «en» или «es», чтобы ограничить результаты Google Books одним языком.',
+  'setting.folder.name': 'Папка для новых заметок',
+  'setting.folder.desc': 'Здесь создаются заметки о книгах. Пусто — корень хранилища.',
+  'setting.fileNameFormat.name': 'Формат имени файла',
+  'setting.fileNameFormat.desc': 'Переменные, например {title}, {author}, {publishDate} и {year}. Символы, недопустимые в имени файла, удаляются.',
+  'setting.templateFile.name': 'Файл шаблона',
+  'setting.templateFile.desc': 'Заметка с {variables}, которая служит содержимым новых заметок о книгах. Если пусто, используется встроенная заметка со свойствами, заголовком, обложкой и описанием.',
+  'setting.openAfterCreate.name': 'Открывать новую заметку',
+  'setting.openAfterCreate.desc': 'Открывает заметку о книге сразу после создания. Существующая заметка открывается всегда.',
+  'setting.saveCover.name': 'Сохранять обложки в хранилище',
+  'setting.saveCover.desc': 'Скачивает обложку и делает так, чтобы {localCoverImage} (и свойство cover) указывали на файл.',
+  'setting.coverFolder.name': 'Папка для обложек',
+  'setting.coverFolder.desc': 'Куда попадают сохранённые обложки.',
+  'setting.overwriteExisting.name': 'Перезаписывать существующие свойства',
+  'setting.overwriteExisting.desc': '«{command}» заполняет только пустые свойства. Включите, чтобы заменять уже имеющиеся значения.',
+  'setting.importSettings.name': 'Импорт настроек из Book Search',
+  'setting.importSettings.desc': 'Копирует из Book Search, если он установлен в этом хранилище, настройки папки, формата имени файла, файла шаблона, обложки и открытия после создания. Ключ API не копируется.',
+  'setting.importSettings.button': 'Импорт',
+};
+
+export default ru;

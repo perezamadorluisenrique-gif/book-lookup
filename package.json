@@ -1,6 +1,6 @@
 {
   "name": "book-lookup",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Book Lookup for Obsidian - Create book notes from Open Library or Google Books, with cover images, ISBN search and Book Search compatible templates.",
   "main": "main.js",
   "scripts": {

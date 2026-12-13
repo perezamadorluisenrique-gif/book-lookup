@@ -1,0 +1,56 @@
+import type { Messages } from '../i18n.ts';
+
+const ko: Messages = {
+  'command.create': '책 노트 만들기',
+  'command.insertMetadata': '이 노트에 책 메타데이터 삽입',
+
+  'picker.placeholder': '책 검색',
+  'picker.short': '3자 이상 또는 ISBN을 입력하세요.',
+  'picker.noBooks': '책을 찾을 수 없습니다.',
+  'picker.failed': '검색에 실패했습니다. 연결을 확인하세요.',
+
+  'notice.exists': '“{name}”이(가) 이미 있습니다. 대신 그 노트를 열었습니다.',
+  'notice.templateMissing': '템플릿 “{path}”을(를) 찾을 수 없습니다. 기본 제공 노트를 사용했습니다.',
+  'notice.coverFailed': '표지 이미지를 저장하지 못했습니다. 노트는 표지 없이 만들어졌습니다.',
+  'notice.nothingToAdd': '추가할 것이 없습니다. 속성이 이미 채워져 있습니다.',
+  'notice.added.one': '“{name}”에 속성 {count}개를 추가했습니다.',
+  'notice.added.other': '“{name}”에 속성 {count}개를 추가했습니다.',
+  'notice.kept': '{text} 기존 속성 {count}개는 그대로 두었습니다.',
+  'notice.imported.one': 'Book Search에서 설정 {count}개를 가져왔습니다.',
+  'notice.imported.other': 'Book Search에서 설정 {count}개를 가져왔습니다.',
+  'notice.importNone': '가져올 설정을 찾지 못했습니다. 원본 플러그인이 이 보관함에 설치되어 있나요?',
+
+  'error.quota': 'Google Books에서 요청을 거부했습니다(할당량). 설정에서 API 키를 추가하거나 Open Library로 바꾸세요.',
+  'error.status': '{service}에서 {status}(으)로 응답했습니다.',
+  'error.statusDetail': '{service}에서 {status}(으)로 응답했습니다: {detail}.',
+
+  'heading.search': '검색',
+  'heading.newNotes': '새 노트',
+  'heading.covers': '표지',
+  'provider.openlibrary': 'Open Library(키 불필요)',
+  'setting.provider.name': '검색 제공처',
+  'setting.provider.desc': 'Open Library는 키가 필요 없고 할당량도 없습니다. Google Books는 키 없이도 작동하지만 공유 할당량이 소진되면 요청이 거부될 수 있습니다.',
+  'setting.googleApiKey.name': 'Google Books API 키',
+  'setting.googleApiKey.desc': '선택 사항입니다. Google Books에만 전송됩니다. 비워 두면 키 없이 검색합니다.',
+  'setting.googleLanguage.name': 'Google Books 언어',
+  'setting.googleLanguage.desc': '선택 사항입니다. “en”이나 “es” 같은 두 글자 코드로 Google Books 결과를 한 언어로 제한합니다.',
+  'setting.folder.name': '새 노트 폴더',
+  'setting.folder.desc': '책 노트가 여기에 만들어집니다. 비워 두면 보관함 루트입니다.',
+  'setting.fileNameFormat.name': '파일 이름 형식',
+  'setting.fileNameFormat.desc': '{title}, {author}, {publishDate}, {year} 같은 변수를 쓸 수 있습니다. 파일 이름에 쓸 수 없는 문자는 제거됩니다.',
+  'setting.templateFile.name': '템플릿 파일',
+  'setting.templateFile.desc': '{variables}가 들어 있는 노트를 새 책 노트의 내용으로 사용합니다. 비워 두면 속성, 제목, 표지, 설명이 있는 기본 제공 노트를 사용합니다.',
+  'setting.openAfterCreate.name': '새 노트 열기',
+  'setting.openAfterCreate.desc': '책 노트를 만든 직후에 엽니다. 이미 있는 노트는 항상 엽니다.',
+  'setting.saveCover.name': '표지 이미지를 보관함에 저장',
+  'setting.saveCover.desc': '표지를 내려받고 {localCoverImage}(및 cover 속성)가 그 파일을 가리키게 합니다.',
+  'setting.coverFolder.name': '표지 이미지 폴더',
+  'setting.coverFolder.desc': '저장한 표지가 들어가는 위치입니다.',
+  'setting.overwriteExisting.name': '기존 속성 덮어쓰기',
+  'setting.overwriteExisting.desc': '“{command}”는 빈 속성만 채웁니다. 켜면 이미 있는 값을 바꿉니다.',
+  'setting.importSettings.name': 'Book Search에서 설정 가져오기',
+  'setting.importSettings.desc': '이 보관함에 Book Search가 설치되어 있으면 폴더, 파일 이름 형식, 템플릿 파일, 표지, 만든 뒤 열기 설정을 복사합니다. API 키는 복사하지 않습니다.',
+  'setting.importSettings.button': '가져오기',
+};
+
+export default ko;

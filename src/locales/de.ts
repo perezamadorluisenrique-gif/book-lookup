@@ -1,0 +1,56 @@
+import type { Messages } from '../i18n.ts';
+
+const de: Messages = {
+  'command.create': 'Buchnotiz erstellen',
+  'command.insertMetadata': 'Buchmetadaten in diese Notiz einfügen',
+
+  'picker.placeholder': 'Nach einem Buch suchen',
+  'picker.short': 'Gib mindestens 3 Zeichen oder eine ISBN ein.',
+  'picker.noBooks': 'Keine Bücher gefunden.',
+  'picker.failed': 'Die Suche ist fehlgeschlagen. Prüfe deine Verbindung.',
+
+  'notice.exists': '„{name}“ gibt es bereits. Stattdessen wurde sie geöffnet.',
+  'notice.templateMissing': 'Die Vorlage „{path}“ wurde nicht gefunden. Die eingebaute Notiz wurde verwendet.',
+  'notice.coverFailed': 'Das Titelbild konnte nicht gespeichert werden. Die Notiz wurde ohne es erstellt.',
+  'notice.nothingToAdd': 'Nichts hinzuzufügen: Die Eigenschaften sind bereits ausgefüllt.',
+  'notice.added.one': '{count} Eigenschaft zu „{name}“ hinzugefügt.',
+  'notice.added.other': '{count} Eigenschaften zu „{name}“ hinzugefügt.',
+  'notice.kept': '{text} {count} vorhandene wurden beibehalten.',
+  'notice.imported.one': '{count} Einstellung aus Book Search importiert.',
+  'notice.imported.other': '{count} Einstellungen aus Book Search importiert.',
+  'notice.importNone': 'Keine Einstellungen zum Importieren gefunden. Ist das Original in diesem Tresor installiert?',
+
+  'error.quota': 'Google Books hat die Anfrage abgelehnt (Kontingent). Füge in den Einstellungen einen API-Schlüssel hinzu oder wechsle zu Open Library.',
+  'error.status': '{service} hat mit {status} geantwortet.',
+  'error.statusDetail': '{service} hat mit {status} geantwortet: {detail}.',
+
+  'heading.search': 'Suche',
+  'heading.newNotes': 'Neue Notizen',
+  'heading.covers': 'Titelbilder',
+  'provider.openlibrary': 'Open Library (kein Schlüssel nötig)',
+  'setting.provider.name': 'Suchanbieter',
+  'setting.provider.desc': 'Open Library braucht keinen Schlüssel und hat kein Kontingent. Google Books funktioniert ohne Schlüssel, kann aber Anfragen ablehnen, wenn das gemeinsame Kontingent aufgebraucht ist.',
+  'setting.googleApiKey.name': 'Google-Books-API-Schlüssel',
+  'setting.googleApiKey.desc': 'Optional. Wird nur an Google Books gesendet. Leer lassen, um ohne Schlüssel zu suchen.',
+  'setting.googleLanguage.name': 'Google-Books-Sprache',
+  'setting.googleLanguage.desc': 'Optional. Ein zweistelliger Code wie „en“ oder „es“, um die Ergebnisse von Google Books auf eine Sprache zu beschränken.',
+  'setting.folder.name': 'Ordner für neue Notizen',
+  'setting.folder.desc': 'Buchnotizen werden hier angelegt. Leer für das Stammverzeichnis des Tresors.',
+  'setting.fileNameFormat.name': 'Format des Dateinamens',
+  'setting.fileNameFormat.desc': 'Variablen wie {title}, {author}, {publishDate} und {year}. Zeichen, die ein Dateiname nicht enthalten kann, werden entfernt.',
+  'setting.templateFile.name': 'Vorlagendatei',
+  'setting.templateFile.desc': 'Eine Notiz mit {variables}, die als Inhalt neuer Buchnotizen dient. Leer verwendet die eingebaute Notiz mit Eigenschaften, Überschrift, Titelbild und Beschreibung.',
+  'setting.openAfterCreate.name': 'Neue Notiz öffnen',
+  'setting.openAfterCreate.desc': 'Öffnet eine Buchnotiz direkt nach dem Erstellen. Eine vorhandene Notiz wird immer geöffnet.',
+  'setting.saveCover.name': 'Titelbilder im Tresor speichern',
+  'setting.saveCover.desc': 'Lädt das Titelbild herunter und lässt {localCoverImage} (und die Eigenschaft cover) auf die Datei zeigen.',
+  'setting.coverFolder.name': 'Ordner für Titelbilder',
+  'setting.coverFolder.desc': 'Wohin gespeicherte Titelbilder kommen.',
+  'setting.overwriteExisting.name': 'Vorhandene Eigenschaften überschreiben',
+  'setting.overwriteExisting.desc': '„{command}“ füllt nur leere Eigenschaften. Einschalten, um bereits vorhandene Werte zu ersetzen.',
+  'setting.importSettings.name': 'Einstellungen aus Book Search importieren',
+  'setting.importSettings.desc': 'Kopiert die Einstellungen für Ordner, Dateinamenformat, Vorlagendatei, Titelbild und Öffnen nach dem Erstellen aus Book Search, falls es in diesem Tresor installiert ist. Der API-Schlüssel wird nicht kopiert.',
+  'setting.importSettings.button': 'Importieren',
+};
+
+export default de;

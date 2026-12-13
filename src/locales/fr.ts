@@ -1,0 +1,56 @@
+import type { Messages } from '../i18n.ts';
+
+const fr: Messages = {
+  'command.create': 'Créer une note de livre',
+  'command.insertMetadata': 'Insérer les métadonnées du livre dans cette note',
+
+  'picker.placeholder': 'Rechercher un livre',
+  'picker.short': 'Saisissez au moins 3 caractères ou un ISBN.',
+  'picker.noBooks': 'Aucun livre trouvé.',
+  'picker.failed': 'La recherche a échoué. Vérifiez votre connexion.',
+
+  'notice.exists': '« {name} » existe déjà. Elle a été ouverte à la place.',
+  'notice.templateMissing': 'Le modèle « {path} » est introuvable. La note intégrée a été utilisée.',
+  'notice.coverFailed': 'Impossible d’enregistrer l’image de couverture. La note a été créée sans elle.',
+  'notice.nothingToAdd': 'Rien à ajouter : les propriétés sont déjà remplies.',
+  'notice.added.one': '{count} propriété ajoutée à « {name} ».',
+  'notice.added.other': '{count} propriétés ajoutées à « {name} ».',
+  'notice.kept': '{text} {count} existantes conservées.',
+  'notice.imported.one': '{count} réglage importé depuis Book Search.',
+  'notice.imported.other': '{count} réglages importés depuis Book Search.',
+  'notice.importNone': 'Aucun réglage à importer. L’original est-il installé dans ce coffre ?',
+
+  'error.quota': 'Google Books a refusé la requête (quota). Ajoutez une clé API dans les réglages ou passez à Open Library.',
+  'error.status': '{service} a répondu {status}.',
+  'error.statusDetail': '{service} a répondu {status} : {detail}.',
+
+  'heading.search': 'Recherche',
+  'heading.newNotes': 'Nouvelles notes',
+  'heading.covers': 'Couvertures',
+  'provider.openlibrary': 'Open Library (sans clé)',
+  'setting.provider.name': 'Fournisseur de recherche',
+  'setting.provider.desc': 'Open Library n’exige pas de clé et n’a pas de quota. Google Books fonctionne sans clé mais peut refuser des requêtes quand son quota partagé est épuisé.',
+  'setting.googleApiKey.name': 'Clé API Google Books',
+  'setting.googleApiKey.desc': 'Facultatif. Envoyée uniquement à Google Books. Laissez vide pour chercher sans clé.',
+  'setting.googleLanguage.name': 'Langue de Google Books',
+  'setting.googleLanguage.desc': 'Facultatif. Un code à deux lettres comme « en » ou « es » pour limiter les résultats de Google Books à une langue.',
+  'setting.folder.name': 'Dossier des nouvelles notes',
+  'setting.folder.desc': 'Les notes de livre sont créées ici. Vide pour la racine du coffre.',
+  'setting.fileNameFormat.name': 'Format du nom de fichier',
+  'setting.fileNameFormat.desc': 'Variables comme {title}, {author}, {publishDate} et {year}. Les caractères qu’un nom de fichier ne peut pas contenir sont retirés.',
+  'setting.templateFile.name': 'Fichier modèle',
+  'setting.templateFile.desc': 'Une note contenant {variables}, utilisée comme contenu des nouvelles notes de livre. Vide : la note intégrée avec propriétés, titre, couverture et description.',
+  'setting.openAfterCreate.name': 'Ouvrir la nouvelle note',
+  'setting.openAfterCreate.desc': 'Ouvre une note de livre juste après sa création. Une note existante est toujours ouverte.',
+  'setting.saveCover.name': 'Enregistrer les images de couverture dans le coffre',
+  'setting.saveCover.desc': 'Télécharge la couverture et fait pointer {localCoverImage} (et la propriété cover) vers le fichier.',
+  'setting.coverFolder.name': 'Dossier des images de couverture',
+  'setting.coverFolder.desc': 'Où vont les couvertures enregistrées.',
+  'setting.overwriteExisting.name': 'Écraser les propriétés existantes',
+  'setting.overwriteExisting.desc': '« {command} » ne remplit que les propriétés vides. Activez pour remplacer les valeurs déjà présentes.',
+  'setting.importSettings.name': 'Importer les réglages de Book Search',
+  'setting.importSettings.desc': 'Copie depuis Book Search, s’il est installé dans ce coffre, les réglages de dossier, format du nom de fichier, fichier modèle, couverture et ouverture après création. Sa clé API n’est pas copiée.',
+  'setting.importSettings.button': 'Importer',
+};
+
+export default fr;

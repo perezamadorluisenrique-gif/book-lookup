@@ -4,6 +4,8 @@ Create a note for any book from Open Library or Google Books: search by title, a
 
 Book Lookup is a successor to [Book Search](https://github.com/anpigon/obsidian-book-search-plugin). It reads the same template variables, imports its settings with one button, and names notes the same way, so you can switch without rewriting your templates.
 
+**Interface languages:** English, 简体中文, 日本語, 한국어, Español, Deutsch, Français, Português (Brasil) and Русский, following Obsidian's language setting. A translation that reads wrong? [Open an issue](https://github.com/perezamadorluisenrique-gif/book-lookup/issues/new/choose) with the text and what it should say.
+
 ## What it does
 
 - **Create book note** opens a search window. Type a title, an author or an ISBN (10 or 13 digits, with or without hyphens). Each result shows a cover thumbnail, the title, the authors and the year. Pick one and the note is created in your book folder and opened.
