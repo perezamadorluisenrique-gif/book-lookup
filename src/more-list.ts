@@ -6,3 +6,6 @@ export const PICKS: readonly MorePick[] = [
 	{ id: "quick-translate", name: "Quick Translate", desc: "Translate a selection or note, no account." },
 	{ id: "list-item-callouts", name: "List Item Callouts", desc: "Colour a list item as a callout." },
 ];
+
+/** The page of the last row of the settings block (Pro page or shop), or null for none. */
+export const PRO_PAGE: string | null = 'https://plugins.bolsterfy.com/obsidian-plugins?ref=more-book-lookup';

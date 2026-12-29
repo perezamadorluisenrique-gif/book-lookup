@@ -1,9 +1,9 @@
 {
   "id": "book-lookup",
   "name": "Book Lookup",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minAppVersion": "1.4.4",
-  "description": "Create book notes from Open Library or Google Books, with cover images, ISBN search and Book Search compatible templates.",
+  "description": "Type a title, an author or an ISBN, pick the book by its cover, and get a note with author, pages, ISBN, cover and summary filled in. No account or key needed. It can also fill in a note you already have, without changing what you wrote.",
   "author": "Siulved54",
   "authorUrl": "https://github.com/perezamadorluisenrique-gif",
   "isDesktopOnly": false
